@@ -1,0 +1,123 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in View//Original Sample 2025//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:An Original Year in View · 2025
+BEGIN:VEVENT
+UID:sample-2025-gym-01@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250106T080000Z
+DTEND:20250106T090000Z
+SUMMARY:Monday gym session
+DESCRIPTION:One hour of strength training.
+X-LCS-CATEGORY:health
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-gym-02@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250113T080000Z
+DTEND:20250113T090000Z
+SUMMARY:Monday gym session
+DESCRIPTION:One hour of strength training.
+X-LCS-CATEGORY:health
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-gym-03@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250120T080000Z
+DTEND:20250120T090000Z
+SUMMARY:Monday gym session
+DESCRIPTION:One hour of strength training.
+X-LCS-CATEGORY:health
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-gym-04@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250127T080000Z
+DTEND:20250127T090000Z
+SUMMARY:Monday gym session
+DESCRIPTION:One hour of strength training.
+X-LCS-CATEGORY:health
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-feb-planning@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250215T100000Z
+DTEND:20250215T120000Z
+SUMMARY:Studio planning block
+DESCRIPTION:Sketching a plan for a small personal project.
+X-LCS-CATEGORY:work
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-mar-lunch@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250315T100000Z
+DTEND:20250315T120000Z
+SUMMARY:Sunday lunch with family
+DESCRIPTION:Lunch and a long table conversation.
+X-LCS-CATEGORY:family
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-apr-trail@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250415T100000Z
+DTEND:20250415T120000Z
+SUMMARY:Spring trail day
+DESCRIPTION:A day walk on a nearby trail.
+X-LCS-CATEGORY:travel
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-may-dinner@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250515T100000Z
+DTEND:20250515T120000Z
+SUMMARY:Dinner with friends
+DESCRIPTION:A shared meal and catch-up.
+X-LCS-CATEGORY:social
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-jun-garden@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250615T100000Z
+DTEND:20250615T120000Z
+SUMMARY:Community garden shift
+DESCRIPTION:Watering and tending the neighborhood beds.
+X-LCS-CATEGORY:volunteering
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-jul-class@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250715T100000Z
+DTEND:20250715T120000Z
+SUMMARY:Evening language class
+DESCRIPTION:Practice and lesson notes.
+X-LCS-CATEGORY:learning
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-aug-paperwork@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250815T100000Z
+DTEND:20250815T120000Z
+SUMMARY:Home paperwork hour
+DESCRIPTION:Sorting household forms and bills.
+X-LCS-CATEGORY:errands-admin
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-sep-reading@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20250915T100000Z
+DTEND:20250915T120000Z
+SUMMARY:Quiet reading afternoon
+DESCRIPTION:An unhurried afternoon with a book.
+X-LCS-CATEGORY:rest
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-2025-oct-coast@year-in-view.invalid
+DTSTAMP:20251201T120000Z
+DTSTART:20251018T080000Z
+DTEND:20251018T140000Z
+SUMMARY:Autumn coast and lighthouse walk
+DESCRIPTION:A long day on the coast with friends; reached the lighthouse before afternoon rain.
+X-LCS-CATEGORY:travel
+END:VEVENT
+END:VCALENDAR
