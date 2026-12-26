@@ -1,0 +1,8 @@
+{
+  "bundle": {
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"],
+    "android": {
+      "minSdkVersion": 24
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"],
+    "targets": ["appimage"],
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      },
+      "deb": {
+        "depends": []
+      }
+    }
+  }
+}
