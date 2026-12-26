@@ -63,7 +63,7 @@ function bounded(value: string, limit: number): string { return [...String(value
 function bytes(value: string): number { return new TextEncoder().encode(value).length; }
 function canonical(value: unknown): string { return JSON.stringify(value); }
 function b64(data: ArrayBuffer): string { return btoa(String.fromCharCode(...new Uint8Array(data))); }
-function unb64(value: string): Uint8Array { return Uint8Array.from(atob(value), (c) => c.charCodeAt(0)); }
+function unb64(value: string): Uint8Array<ArrayBuffer> { const raw = atob(value); const out = new Uint8Array(new ArrayBuffer(raw.length)); for (let i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i); return out; }
 async function digest(text: string): Promise<string> { return b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))); }
 
 export class BrowserPeerStore implements PeerStore {
@@ -200,7 +200,7 @@ function isReport(value: SharedReport): boolean {
   if (!Array.isArray(value.categoryTotals) || value.categoryTotals.length > 100 || !Array.isArray(value.monthTotals) || value.monthTotals.length > 12 || !Array.isArray(value.highlights) || value.highlights.length > 100) return false;
   return value.categoryTotals.every((item) => item && typeof item.categoryId === 'string' && item.categoryId.length <= 80 && typeof item.label === 'string' && item.label.length <= 120 && Number.isFinite(item.hours) && item.hours >= 0 && typeof item.color === 'string' && /^#[\da-f]{6}$/i.test(item.color))
     && value.monthTotals.every((item) => item && typeof item.month === 'string' && item.month.length <= 24 && Number.isFinite(item.hours) && item.hours >= 0)
-    && value.highlights.every((item) => item && typeof item.id === 'string' && item.id.length <= 80 && typeof item.text === 'string' && item.text.length <= 500 && Array.isArray(item.evidenceIds) && item.evidenceIds.length <= 100 && item.evidenceIds.every((id) => typeof id === 'string' && id.length <= 120))
+    && value.highlights.every((item) => item && typeof item.id === 'string' && item.id.length <= 80 && typeof item.text === 'string' && item.text.length <= 500 && Array.isArray(item.evidenceIds) && item.evidenceIds.length <= 100 && item.evidenceIds.every((id: unknown) => typeof id === 'string' && id.length <= 120))
     && typeof value.reflection === 'string' && value.reflection.length <= 500 && typeof value.personalNote === 'string' && value.personalNote.length <= 500;
 }
 function encodeSignal(signal: SignalEnvelope): string { const encoded = `LCS1.${btoa(unescape(encodeURIComponent(JSON.stringify(signal))))}`; if (bytes(encoded) > MAX_SIGNAL_BYTES) throw new Error('Signaling payload is too large for QR transfer.'); return encoded; }
