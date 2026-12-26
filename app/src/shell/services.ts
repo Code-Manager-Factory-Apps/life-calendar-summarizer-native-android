@@ -1,5 +1,39 @@
 import type { AppServices, ImportPreview, Occurrence, ReportEdits, ReportRevision } from '../contracts';
 import { samplePreview, sampleReport } from '../contracts/sample';
+import { buildPrintableReport, textSummary } from '../export/report';
+
+interface NativeGateway {
+  invoke<T>(command: string, args?: Record<string, unknown>): Promise<T>;
+}
+
+declare global {
+  interface Window { __TAURI_INTERNALS__?: NativeGateway; }
+}
+
+function nativeGateway(): NativeGateway | undefined {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window ? window.__TAURI_INTERNALS__ : undefined;
+}
+
+function download(blob: Blob, fileName: string): void {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = fileName;
+  anchor.rel = 'noopener';
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+async function openPrintPreview(blob: Blob): Promise<void> {
+  const url = URL.createObjectURL(blob);
+  const tab = window.open(url, '_blank');
+  if (!tab) {
+    URL.revokeObjectURL(url);
+    throw new Error('The preview window was blocked. Allow pop-ups for this app, then try again.');
+  }
+  tab.opener = null;
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
 
 function parseDate(value: string): string {
   const raw = value.trim();
@@ -105,10 +139,27 @@ export function createServices(): AppServices {
       build: async (preview, edits) => reportFor(preview, edits, ++revision),
       updateCategory: async (preview, occurrenceId, categoryId) => ({ ...preview, occurrences: preview.occurrences.map((item) => item.id === occurrenceId ? { ...item, categoryId } : item) }),
     },
-    exporter: { exportPdf: async () => { if (typeof window === 'undefined') throw new Error('Print is not available in this environment.'); window.print(); } },
-    sharing: { share: async (report) => {
-      if (typeof navigator !== 'undefined' && navigator.share) await navigator.share({ title: `${report.year} · Year, in view`, text: `${report.eventCount} entries · ${report.totalHours} logged hours` });
-      else throw new Error('Device sharing is not available in this browser. You can export a PDF to share instead.');
+    exporter: { exportPdf: async (report, preview) => {
+      if (typeof window === 'undefined') throw new Error('Print preview is not available in this environment.');
+      const html = await buildPrintableReport(report, preview);
+      const native = nativeGateway();
+      if (native) {
+        await native.invoke('delivery_preview_report', { html: await html.text(), fileName: `year-in-view-${report.year}.html` });
+      } else await openPrintPreview(html);
+    } },
+    sharing: { share: async (report, preview) => {
+      if (typeof window === 'undefined') throw new Error('Sharing is not available in this environment.');
+      const html = await buildPrintableReport(report, preview);
+      const file = new File([html], `year-in-view-${report.year}.html`, { type: html.type });
+      const native = nativeGateway();
+      if (native) {
+        await native.invoke('delivery_share_report', { html: await html.text(), fileName: file.name, text: textSummary(report, preview) });
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try { await navigator.share({ title: `${report.year} · Year, in view`, text: textSummary(report, preview), files: [file] }); }
+        catch (error) { if (error instanceof DOMException && error.name === 'AbortError') return; throw error; }
+      } else download(html, file.name);
     } },
   };
 }
