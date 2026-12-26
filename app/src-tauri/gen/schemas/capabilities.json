@@ -1,0 +1,1 @@
+{"main-window":{"identifier":"main-window","description":"Main application window with scoped local storage commands.","local":true,"windows":["main"],"permissions":["core:default","allow-storage"]}}

@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-storage"
+description = "Allows the main window to use validated local storage commands."
+commands.allow = ["storage_list", "storage_get", "storage_upsert", "storage_remove", "storage_delete_collection", "storage_import"]
